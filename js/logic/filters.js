@@ -2,6 +2,7 @@
 // FILTERS — Catalog product filtering & counting logic
 // ============================================================
 import { state } from '../state.js';
+import { t } from '../i18n/t.js';
 import { CAT_INV_EU, CAT_INV_US } from '../data/inverters.js';
 import { CAT_BAT, CAT_CELLS } from '../data/batteries.js';
 import { CAT_CTRL } from '../data/controllers.js';
@@ -18,10 +19,12 @@ export function applySingleFilter(tab, k, v, prods) {
       if (tl === 'low-freq') return prods.filter(p => p.t.toLowerCase().includes('low-freq'));
       if (tl === 'power-inv') return prods.filter(p => p.t.toLowerCase().includes('power inverter'));
       if (tl === 'batteryless') return prods.filter(p => p.t.toLowerCase().includes('batteryless'));
+      if (tl === 'ip21-all-in-one') return prods.filter(p => p.t.toLowerCase().includes('all-in-one') && !(p.ip || '').includes('IP65'));
+      if (tl === 'ip65-all-in-one') return prods.filter(p => p.t.toLowerCase().includes('all-in-one') && (p.ip || '').includes('IP65'));
       return prods;
     }
     if (k === 'ip') {
-      if (v === 'ip20') return prods.filter(p => (p.ip || '').includes('IP20'));
+      if (v === 'ip21') return prods.filter(p => !(p.ip || '').includes('IP65'));
       if (v === 'ip65') return prods.filter(p => (p.ip || '').includes('IP65'));
       return prods;
     }
@@ -79,26 +82,41 @@ export function getAvailCounts(tab, excludeKey) {
   const valMap = {};
   if (tab === 'inverters') {
     if (excludeKey === 'standard') {
-      valMap.eu = 'EU (230V)'; valMap.us = 'US (110/120V)';
+      valMap.eu = t('filters.label.eu','EU (230V)'); valMap.us = t('filters.label.us','US (110/120V)');
       filtered.forEach(p => { const vk = p.st; counts[vk] = (counts[vk] || 0) + 1; });
     } else if (excludeKey === 'type') {
-      valMap['all-in-one'] = 'All-in-one'; valMap['split-phase'] = 'Split-phase';
-      valMap['low-freq'] = 'Low-frequency'; valMap['power-inv'] = 'Power inverter';
-      valMap['batteryless'] = 'Batteryless';
-      filtered.forEach(p => {
-        const tl = p.t.toLowerCase();
-        if (tl.includes('batteryless')) counts['batteryless'] = (counts['batteryless'] || 0) + 1;
-        else if (tl.includes('low-freq')) counts['low-freq'] = (counts['low-freq'] || 0) + 1;
-        else if (tl.includes('split')) counts['split-phase'] = (counts['split-phase'] || 0) + 1;
-        else if (tl.includes('power inverter')) counts['power-inv'] = (counts['power-inv'] || 0) + 1;
-        else if (tl.includes('all-in-one')) counts['all-in-one'] = (counts['all-in-one'] || 0) + 1;
-      });
+      const standard = f.standard;
+      if (standard === 'us') {
+        valMap['split-phase'] = t('filters.label.split_phase','Split-phase');
+        valMap['low-freq'] = t('filters.label.low_freq','Low-frequency');
+        valMap['power-inv'] = t('filters.label.power_inv','Power inverter');
+        filtered.forEach(p => {
+          const tl = p.t.toLowerCase();
+          if (tl.includes('low-freq')) counts['low-freq'] = (counts['low-freq'] || 0) + 1;
+          else if (tl.includes('split')) counts['split-phase'] = (counts['split-phase'] || 0) + 1;
+          else if (tl.includes('power inverter')) counts['power-inv'] = (counts['power-inv'] || 0) + 1;
+        });
+      } else if (standard === 'eu') {
+        valMap['power-inv'] = t('filters.label.power_inv','Power inverter');
+        valMap['ip21-all-in-one'] = t('filters.label.ip21_allinone','IP21 All-in-one');
+        valMap['ip65-all-in-one'] = t('filters.label.ip65_allinone','IP65 All-in-one');
+        valMap['batteryless'] = t('filters.label.batteryless','Batteryless');
+        filtered.forEach(p => {
+          const tl = p.t.toLowerCase();
+          const ip = p.ip || '';
+          if (tl.includes('power inverter')) counts['power-inv'] = (counts['power-inv'] || 0) + 1;
+          else if (tl.includes('batteryless')) counts['batteryless'] = (counts['batteryless'] || 0) + 1;
+          else if (tl.includes('all-in-one') && ip.includes('IP65')) counts['ip65-all-in-one'] = (counts['ip65-all-in-one'] || 0) + 1;
+          else if (tl.includes('all-in-one')) counts['ip21-all-in-one'] = (counts['ip21-all-in-one'] || 0) + 1;
+        });
+      }
     } else if (excludeKey === 'ip') {
-      valMap.ip20 = 'IP20'; valMap.ip65 = 'IP65';
+      valMap.ip21 = t('filters.label.ip21_indoor','IP21 (Indoor)');
+      valMap.ip65 = t('filters.label.ip65_outdoor','IP65 (Outdoor)');
       filtered.forEach(p => {
         const ip = p.ip || '';
         if (ip.includes('IP65')) counts.ip65 = (counts.ip65 || 0) + 1;
-        else if (ip.includes('IP20')) counts.ip20 = (counts.ip20 || 0) + 1;
+        else counts.ip21 = (counts.ip21 || 0) + 1;
       });
     }
   } else if (tab === 'lithium') {
@@ -110,9 +128,9 @@ export function getAvailCounts(tab, excludeKey) {
         else if (b.sv.startsWith('51')) counts['48V'] = (counts['48V'] || 0) + 1;
       });
     } else if (excludeKey === 'category') {
-      valMap['lead-acid'] = 'Lead-Acid Replacement';
-      valMap['residential'] = 'Residential Energy Storage';
-      valMap['cells'] = 'LiFePO4 Prismatic Cells';
+      valMap['lead-acid'] = t('filters.label.lead_acid','Lead-Acid Replacement');
+      valMap['residential'] = t('filters.label.residential','Residential Energy Storage');
+      valMap['cells'] = t('filters.label.cells','LiFePO4 Prismatic Cells');
       filtered.forEach(b => {
         if (b.ct === 'cell') counts['cells'] = (counts['cells'] || 0) + 1;
         else {
@@ -123,7 +141,7 @@ export function getAvailCounts(tab, excludeKey) {
         }
       });
     } else if (excludeKey === 'cellType') {
-      valMap['battery'] = 'Lithium Batteries'; valMap['cell'] = 'LiFePO4 Prismatic Cells';
+      valMap['battery'] = t('filters.label.lithium_batteries','Lithium Batteries'); valMap['cell'] = t('filters.label.cells','LiFePO4 Prismatic Cells');
       filtered.forEach(b => {
         if (b.ct === 'cell') counts['cell'] = (counts['cell'] || 0) + 1;
         else counts['battery'] = (counts['battery'] || 0) + 1;
@@ -131,7 +149,7 @@ export function getAvailCounts(tab, excludeKey) {
     }
   } else if (tab === 'controllers') {
     if (excludeKey === 'type') {
-      valMap.mppt = 'MPPT'; valMap.pwm = 'PWM';
+      valMap.mppt = t('filters.label.mppt','MPPT'); valMap.pwm = t('filters.label.pwm','PWM');
       filtered.forEach(c => {
         const tl = c.ty.toLowerCase();
         if (tl.includes('mppt')) counts.mppt = (counts.mppt || 0) + 1;
@@ -140,7 +158,7 @@ export function getAvailCounts(tab, excludeKey) {
     }
   } else if (tab === 'ess') {
     if (excludeKey === 'standard') {
-      valMap.eu = 'EU (230V)'; valMap.us = 'US (110/120V)';
+      valMap.eu = t('filters.label.eu','EU (230V)'); valMap.us = t('filters.label.us','US (110/120V)');
       filtered.forEach(p => { const vk = p.st; counts[vk] = (counts[vk] || 0) + 1; });
     }
   }
@@ -150,34 +168,11 @@ export function getAvailCounts(tab, excludeKey) {
 
 export function optEl(val, label, counts, currentVal, realTotal) {
   const c = counts[val] || 0;
-  // Hide zero-count non-All options entirely
-  if (c === 0 && val !== '') return '';
+  const dis = c === 0 && val !== '';
   const sel = currentVal === val ? ' selected' : '';
   const total = realTotal !== undefined ? realTotal : Object.values(counts).reduce((s, v) => s + v, 0);
-  const suffix = val === '' ? ' (' + total + ')' : ' <span class="opt-count">(' + c + ')</span>';
-  return '<option value="' + val + '"' + sel + '>' + label + suffix + '</option>';
-}
-
-// Check if a filter dimension should be locked (only 1 non-All option with count > 0)
-// Returns { locked, total, lockedVal, lockedLabel } or null if shouldHide (all options zero)
-export function getLockState(tab, key) {
-  const { counts, valMap, total } = getAvailCounts(tab, key);
-  const visibleOpts = Object.entries(counts).filter(([k, v]) => k !== '' && v > 0);
-  const nonZeroCount = visibleOpts.length;
-
-  // All-zero: no results for this dimension → hide the entire row
-  if (total === 0 && nonZeroCount === 0) {
-    return { locked: false, total: 0, nonZeroCount: 0, hide: true, lockedVal: '', lockedLabel: '' };
-  }
-
-  // Single non-All option left → lock
-  if (nonZeroCount === 1) {
-    const [val, cnt] = visibleOpts[0];
-    return { locked: true, total, nonZeroCount, hide: false, lockedVal: val, lockedLabel: valMap[val] || val };
-  }
-
-  // Normal state
-  return { locked: false, total, nonZeroCount, hide: false, lockedVal: '', lockedLabel: '' };
+  const suffix = val === '' ? ' (' + total + ')' : c > 0 ? ' <span class="opt-count">(' + c + ')</span>' : ' <span class="opt-count opt-unavail">(0)</span>';
+  return '<option value="' + val + '"' + sel + (dis ? ' disabled' : '') + '>' + label + suffix + '</option>';
 }
 
 export function getFiltered() {

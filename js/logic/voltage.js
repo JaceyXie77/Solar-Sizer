@@ -2,6 +2,7 @@
 // VOLTAGE — Product-library-driven system voltage analysis
 // ============================================================
 import { INVERTER_MODELS, MAX_PARALLEL_UNITS } from '../data/inverters.js';
+import { t } from '../i18n/t.js';
 
 /**
  * Analyze all available inverters for a voltage standard,
@@ -49,14 +50,14 @@ export function getSVRangeFromProducts(pp, vs) {
 
 /** Guide text explaining voltage selection rules */
 export function getVoltageGuideText(vs) {
-  return 'System voltage determined by Peak Power \u2014 \u003C3kW\u219212V/24V / 3\u20135kW\u219224V / \u22655kW\u219248V';
+  return t('voltage.guide_text','System voltage determined by Peak Power \u2014 \u003C3kW\u219212V/24V / 3\u20135kW\u219224V / \u22655kW\u219248V');
 }
 
 /** Simple guide-based helpers (used for C-end wizard display) */
 export function getVoltageRangeSimple(pp) {
-  if (pp < 3000) return '12V / 24V';
-  if (pp < 5000) return '24V';
-  return '48V';
+  if (pp < 3000) return t('voltage.range_low','12V / 24V');
+  if (pp < 5000) return t('voltage.range_mid','24V');
+  return t('voltage.range_high','48V');
 }
 
 export function getVoltageSelectSimple(pp) {

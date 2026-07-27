@@ -2,6 +2,7 @@
 // STATE
 // ============================================================
 export let state = {
+  lang: 'en',
   viewMode: 'landing',
   currentStep: 1,
   loadItems: [],

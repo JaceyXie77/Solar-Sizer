@@ -3,13 +3,14 @@ import { CAT_BAT, CAT_CELLS } from '../data/batteries.js';
 import { CAT_CTRL } from '../data/controllers.js';
 import { CAT_ESS } from '../data/ess.js';
 import { MANUAL_TREE, folderUrl, getManualUrl } from '../logic/manuals.js';
+import { t } from '../i18n/t.js';
 
 export function esc(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 export function lowCTA() {
-  return '<div class="no-match-cta"><div class="nmc-inner"><div class="nmc-icon">\uD83D\uDD0D</div><div class="nmc-text"><p class="nmc-title">Limited results? Let us help.</p><p class="nmc-desc">Our team can source custom specifications, bulk orders, or products not listed in our catalog.</p></div><button class="btn btn-primary btn-lg" onclick="openContact(\'\')">Contact Us for Custom Solutions \u2192</button></div></div>';
+  return '<div class="no-match-cta"><div class="nmc-inner"><div class="nmc-icon">\uD83D\uDD0D</div><div class="nmc-text"><p class="nmc-title">' + t('helpers.low_cta.title','Limited results? Let us help.') + '</p><p class="nmc-desc">' + t('helpers.low_cta.desc','Our team can source custom specifications, bulk orders, or products not listed in our catalog.') + '</p></div><button class="btn btn-primary btn-lg" onclick="openContact(\'\')">' + t('helpers.low_cta.btn','Contact Us for Custom Solutions \u2192') + '</button></div></div>';
 }
 
 export function findProduct(cat, model) {
