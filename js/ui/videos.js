@@ -27,7 +27,7 @@ export function openProductVideos(model) {
     bodyEl.innerHTML = '<div class="video-list">' + videos.map(function(v) {
       const url = youtubeWatchUrl(v.id);
       const thumb = youtubeThumbUrl(v.id);
-      const vidKey = 'video.' + v.id;
+      const vidKey = v.i18nKey || ('video.' + v.id);
       const title = t(vidKey, v.title);
       return (
         '<a class="video-item" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
