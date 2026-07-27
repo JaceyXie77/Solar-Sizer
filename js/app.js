@@ -43,39 +43,41 @@ import * as videos from './ui/videos.js';
 // ═══════════════════════════════════════════
 // i18n — Language detection & initialization
 // ═══════════════════════════════════════════
+
+const SUPPORTED_LANGS = {
+  en: { label: 'English', href: '?' },
+  es: { label: 'Español', href: '?lang=es' },
+  uk: { label: 'Українська', href: '?lang=uk' },
+};
+
 function detectLang() {
   const p = new URLSearchParams(window.location.search);
   const paramLang = p.get('lang');
-  if (paramLang && (paramLang === 'es' || paramLang === 'en')) return paramLang;
-  if (typeof window.__LANG__ === 'string' && window.__LANG__) return window.__LANG__;
+  if (paramLang && SUPPORTED_LANGS[paramLang]) return paramLang;
+  if (typeof window.__LANG__ === 'string' && SUPPORTED_LANGS[window.__LANG__]) return window.__LANG__;
   return 'en';
 }
 
 async function initI18n() {
   state.lang = detectLang();
-  if (state.lang === 'es') {
+  // Load dictionary for non-English languages
+  if (state.lang !== 'en') {
     try {
-      const esDict = (await import('./i18n/es-dict.js')).default;
-      loadDict('es', esDict);
-    } catch(e) { console.warn('Failed to load ES dictionary:', e); state.lang = 'en'; }
+      const dictModule = await import(`./i18n/${state.lang}-dict.js`);
+      loadDict(state.lang, dictModule.default);
+    } catch(e) { console.warn(`Failed to load ${state.lang} dictionary:`, e); state.lang = 'en'; }
   }
   document.documentElement.lang = state.lang;
-  // Update lang switch active state
-  const enLink = document.getElementById('langEN');
-  const esLink = document.getElementById('langES');
-  if (enLink && esLink) {
-    if (state.lang === 'es') {
-      esLink.classList.add('active');
-      enLink.classList.remove('active');
-      esLink.href = '?lang=es';
-      enLink.href = '?';
-    } else {
-      enLink.classList.add('active');
-      esLink.classList.remove('active');
-      enLink.href = '?';
-      esLink.href = '?lang=es';
-    }
+  // Update lang switch UI
+  const langLabel = document.getElementById('langLabel');
+  const langOptions = document.querySelectorAll('.lang-option');
+  if (langLabel) {
+    langLabel.textContent = SUPPORTED_LANGS[state.lang].label;
   }
+  langOptions.forEach(opt => {
+    const lang = opt.getAttribute('data-lang');
+    opt.classList.toggle('lang-active', lang === state.lang);
+  });
   translateDOM();
 }
 
@@ -161,6 +163,26 @@ import('./i18n/t.js').then(m => {
 // ═══════════════════════════════════════════
 // Initialization
 // ═══════════════════════════════════════════
+// ── Language dropdown ──
+window.toggleLangMenu = function() {
+  const menu = document.getElementById('langMenu');
+  const btn = document.getElementById('langBtn');
+  if (!menu) return;
+  const isOpen = menu.classList.contains('show');
+  menu.classList.toggle('show', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+};
+// Close dropdown on outside click
+document.addEventListener('click', function(e) {
+  const wrap = document.querySelector('.lang-switch');
+  if (wrap && !wrap.contains(e.target)) {
+    const menu = document.getElementById('langMenu');
+    const btn = document.getElementById('langBtn');
+    if (menu) menu.classList.remove('show');
+    if (btn) btn.classList.remove('open');
+  }
+});
+
 initI18n().then(() => {
   _loadCollection();
   updateColBadge();
