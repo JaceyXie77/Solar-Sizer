@@ -183,6 +183,22 @@ document.addEventListener('click', function(e) {
   }
 });
 
+// ── i18n-aware form validation ──
+// Override browser-native validation messages (which depend on browser language,
+// not the page language) with our translated messages.
+document.addEventListener('invalid', function(e) {
+  const target = e.target;
+  if (target.validity.valueMissing) {
+    target.setCustomValidity(window.t ? window.t('validation.required', 'Please fill out this field') : 'Please fill out this field');
+  } else if (target.validity.typeMismatch && target.type === 'email') {
+    target.setCustomValidity(window.t ? window.t('validation.email', 'Please enter a valid email address') : 'Please enter a valid email address');
+  }
+}, true);
+// Clear custom validity on input so the user can correct and re-submit
+document.addEventListener('input', function(e) {
+  e.target.setCustomValidity('');
+}, true);
+
 initI18n().then(() => {
   _loadCollection();
   updateColBadge();

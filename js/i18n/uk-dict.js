@@ -462,15 +462,18 @@ export default {
   'appliance.tv': 'Телевізор',
   'appliance.microwave': 'Мікрохвильовка',
   'appliance.water_pump': 'Водяний насос',
+  'appliance.well_pump': 'Свердловинний насос',
   'appliance.wifi_router': 'WiFi роутер',
   'appliance.computer': 'Комп\'ютер',
   'appliance.ceiling_fan': 'Стельовий вентилятор',
   'appliance.garage_door': 'Гаражні ворота',
+  'appliance.garage_door_opener': 'Гаражні ворота',
   'appliance.phone_charger': 'Зарядний пристрій',
   'appliance.laptop': 'Ноутбук',
   'appliance.12v_fridge': 'Холодильник 12 В',
   'appliance.roof_vent_fan': 'Даховий вентилятор',
   'appliance.ac_rv': 'Кондиціонер (RV)',
+  'appliance.air_conditioner_rv': 'Кондиціонер (RV)',
   'appliance.washing_machine': 'Пральна машина',
   'appliance.water_heater': 'Водонагрівач',
   'appliance.coffee_maker': 'Кавоварка',
@@ -571,4 +574,8 @@ export default {
   'video.hhj60_parallel': 'Як підключити контролери HHJ60-PRO паралельно для максимальної потужності!',
   'video.rv_user_guide': 'Посібник користувача контролера серії POW-RV — Посібник із швидкого налаштува��ня',
   'video.rv_battery_settings': 'Посібник із налаштування акумулятора для контролера серії POW-RV',
+
+  // ─── FORM VALIDATION ───
+  'validation.required': 'Будь ласка, заповніть це поле',
+  'validation.email': 'Будь ласка, введіть дійсну адресу електронної пошти',
 };

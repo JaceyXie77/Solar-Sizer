@@ -462,15 +462,18 @@ export default {
   'appliance.tv': 'TV',
   'appliance.microwave': 'Microondas',
   'appliance.water_pump': 'Bomba de Agua',
+  'appliance.well_pump': 'Bomba de Pozo',
   'appliance.wifi_router': 'Router WiFi',
   'appliance.computer': 'Computadora',
   'appliance.ceiling_fan': 'Ventilador de Techo',
   'appliance.garage_door': 'Puerta de Garaje',
+  'appliance.garage_door_opener': 'Puerta de Garaje',
   'appliance.phone_charger': 'Cargador de Teléfono',
   'appliance.laptop': 'Portátil',
   'appliance.12v_fridge': 'Nevera 12V',
   'appliance.roof_vent_fan': 'Extractor de Techo',
   'appliance.ac_rv': 'Aire Acond. (RV)',
+  'appliance.air_conditioner_rv': 'Aire Acond. (RV)',
   'appliance.washing_machine': 'Lavadora',
   'appliance.water_heater': 'Calentador de Agua',
   'appliance.coffee_maker': 'Cafetera',
@@ -571,4 +574,8 @@ export default {
   'video.hhj60_parallel': '¡Cómo Conectar en Paralelo los Controladores HHJ60-PRO para Máxima Potencia!',
   'video.rv_user_guide': 'Guía del Usuario del Controlador Serie POW-RV — Tutorial de Configuración Rápida',
   'video.rv_battery_settings': 'Guía de Configuración de Batería del Controlador Solar Serie POW-RV',
+
+  // ─── FORM VALIDATION ───
+  'validation.required': 'Por favor complete este campo',
+  'validation.email': 'Por favor ingrese un correo electrónico válido',
 };
