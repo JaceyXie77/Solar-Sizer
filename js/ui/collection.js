@@ -8,9 +8,29 @@ import { CAT_INV_EU, CAT_INV_US } from '../data/inverters.js';
 import { CAT_BAT, CAT_CELLS } from '../data/batteries.js';
 import { CAT_CTRL } from '../data/controllers.js';
 import { CAT_ESS } from '../data/ess.js';
+import { t } from '../i18n/t.js';
 
 let _collectLock=0;    // Prevent double-fire of toggleCollect
 let _drawerOpenTime=0; // Prevent immediate close after open (race condition)
+
+// ──── Compare field label → i18n key helper ────
+function compareFieldKey(label) {
+  const explicit = {
+    'Max Charge Current': 'max_charge',
+    'Max Charge': 'max_charge',
+    'BMS Communication': 'bms',
+    'Remote Display': 'remote_display',
+    'Form Factor': 'form_factor',
+    'Parallel Capable': 'parallel_capable',
+  };
+  const mapped = explicit[label];
+  if (mapped) return 'compare.field.' + mapped;
+  const normalized = label.toLowerCase()
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '');
+  return 'compare.field.' + normalized;
+}
 
 export function toggleCollect(cat,model,st){
   const now=Date.now();
@@ -20,11 +40,11 @@ export function toggleCollect(cat,model,st){
 
   const key=cat+'|'+model;
   const idx=state.collection.findIndex(item=>(item.cat+'|'+item.model)===key);
-  if(idx>=0){state.collection.splice(idx,1);state.selectedItems.delete(key);window.toast('Removed from collection','info')}
+  if(idx>=0){state.collection.splice(idx,1);state.selectedItems.delete(key);window.toast(t('toast.collection.removed','Removed from collection'),'info')}
   else{
-    if(state.collection.length>=20){window.toast('Collection full (max 20 items)','error');return}
+    if(state.collection.length>=20){window.toast(t('toast.collection.full','Collection full (max 20 items)'),'error');return}
     state.collection.push({cat:cat,model:model,st:st||'',addedAt:Date.now()});
-    window.toast('Added to collection','success');
+    window.toast(t('toast.collection.added','Added to collection'),'success');
   }
   saveCollection();updateColBadge();
   // Re-render current view
@@ -77,19 +97,26 @@ export function renderDrawerContent(){
   const body=document.getElementById('colDrawerBody'),footer=document.getElementById('colDrawerFooter');
   if(!body||!footer)return;
   if(!state.collection.length){
-    body.innerHTML='<div class="col-empty">No items collected yet.<br><span style="font-size:12px">Browse products and click ★ to add.</span></div>';
+    body.innerHTML='<div class="col-empty">'+t('collection.empty_title','No items collected yet.')+'<br><span style="font-size:12px">'+t('collection.empty_hint','Browse products and click \u2605 to add.')+'</span></div>';
     footer.innerHTML='';
     return;
   }
   const groups={inverters:[],controllers:[],batteries:[],lithium:[],ess:[],cells:[]};
   state.collection.forEach(i=>{if(groups[i.cat])groups[i.cat].push(i)});
-  const catLabels={inverters:'Inverters',controllers:'Controllers',batteries:'Batteries',lithium:'Lithium Batteries',ess:'ESS',cells:'LiFePO4 Prismatic Cells'};
+  const catLabels={
+    inverters:t('collection.cat.inverters','Inverters'),
+    controllers:t('collection.cat.controllers','Controllers'),
+    batteries:t('collection.cat.batteries','Batteries'),
+    lithium:t('collection.cat.lithium','Lithium Batteries'),
+    ess:t('collection.cat.ess','ESS'),
+    cells:t('collection.cat.cells','LiFePO4 Prismatic Cells')
+  };
   let h='';
   for(const [cat,catName] of Object.entries(catLabels)){
     const items=groups[cat]||[];
     if(!items.length)continue;
     const allSelected=items.every(i=>state.selectedItems.has(i.cat+'|'+i.model))&&items.length>0;
-    h+=`<div class="col-group"><div class="col-group-title"><span>${catName} (${items.length})</span><span style="font-size:11px;color:var(--orange-500);cursor:pointer;font-weight:400" onclick="selectAllInGroup('${cat}')">${allSelected?'Deselect all':'Select all'}</span></div>`;
+    h+=`<div class="col-group"><div class="col-group-title"><span>${catName} (${items.length})</span><span style="font-size:11px;color:var(--orange-500);cursor:pointer;font-weight:400" onclick="selectAllInGroup('${cat}')">${allSelected?t('collection.deselect_all','Deselect all'):t('collection.select_all','Select all')}</span></div>`;
     items.forEach(i=>{
       const key=i.cat+'|'+i.model;
       const p=findProduct(i.cat,i.model);
@@ -106,9 +133,9 @@ export function renderDrawerContent(){
   state.selectedItems.forEach(k=>{const [c]=k.split('|');selCats.add(c)});
   const canCompare=selCount>=2&&selCount<=4&&selCats.size===1;
   footer.innerHTML=`
-    <button class="col-btn col-btn-compare" ${canCompare?'':'disabled'} onclick="${canCompare?'startCompare()':''}">Compare (${selCount})</button>
-    <button class="col-btn col-btn-inquire" ${selCount>0?'':'disabled'} onclick="${selCount>0?'openSelectedInquiry()':''}">Inquire Selected (${selCount})</button>
-    <button class="col-btn col-btn-clear" onclick="clearCollection()">Clear</button>
+    <button class="col-btn col-btn-compare" ${canCompare?'':'disabled'} onclick="${canCompare?'startCompare()':''}">${t('collection.btn.compare','Compare')} (${selCount})</button>
+    <button class="col-btn col-btn-inquire" ${selCount>0?'':'disabled'} onclick="${selCount>0?'openSelectedInquiry()':''}">${t('collection.btn.inquire','Inquire')} (${selCount})</button>
+    <button class="col-btn col-btn-clear" onclick="clearCollection()">${t('collection.btn.clear','Clear')}</button>
   `;
 }
 export function startCompare(){
@@ -220,7 +247,14 @@ export function renderComparePage(){
   const cat=items[0].cat;
   state.compareItems=items.map(i=>({cat:i.cat,model:i.model}));
   const fields=COMPARE_FIELDS[cat]||[];
-  const catNames={inverters:'Inverters',controllers:'Controllers',batteries:'Batteries',lithium:'Lithium Batteries',ess:'ESS',cells:'LiFePO4 Prismatic Cells'};
+  const catNames={
+    inverters:t('collection.cat.inverters','Inverters'),
+    controllers:t('collection.cat.controllers','Controllers'),
+    batteries:t('collection.cat.batteries','Batteries'),
+    lithium:t('collection.cat.lithium','Lithium Batteries'),
+    ess:t('collection.cat.ess','ESS'),
+    cells:t('collection.cat.cells','LiFePO4 Prismatic Cells')
+  };
   
   // Compute best values
   const bests={};
@@ -235,8 +269,8 @@ export function renderComparePage(){
     else bests[f.key]=Math.min(...vals);
   });
   
-  let h=`<a class="back-link mb-4" onclick="exitCompare()" style="display:inline-block;cursor:pointer">← Back to Catalog</a>`;
-  h+=`<div class="mb-4"><h2 style="font-size:18px;font-weight:700;color:var(--slate-900)">Compare ${catNames[cat]||cat}</h2><p style="font-size:13px;color:var(--slate-500)">${items.length} products side by side</p></div>`;
+  let h=`<a class="back-link mb-4" onclick="exitCompare()" style="display:inline-block;cursor:pointer">`+t('compare.back_to_catalog','\u2190 Back to Catalog')+`</a>`;
+  h+=`<div class="mb-4"><h2 style="font-size:18px;font-weight:700;color:var(--slate-900)">`+t('compare.title','Compare {cat}',{cat:catNames[cat]||cat})+`</h2><p style="font-size:13px;color:var(--slate-500)">`+t('compare.subtitle','{n} products side by side',{n:items.length})+`</p></div>`;
   
   h+=`<div class="compare-wrap"><table class="compare-table"><thead><tr><th></th>`;
   items.forEach((i,idx)=>{
@@ -245,9 +279,10 @@ export function renderComparePage(){
   h+=`</tr></thead><tbody>`;
   
   fields.forEach(f=>{
-    h+=`<tr><td>${f.label}</td>`;
+    const fieldLabel = t(compareFieldKey(f.label), f.label);
+    h+=`<tr><td>${fieldLabel}</td>`;
     const vals=items.map(i=>{
-      const v=i.product[f.key]||'—';
+      const v=i.product[f.key]||'\u2014';
       return String(v);
     });
     items.forEach((i,idx)=>{
@@ -272,16 +307,16 @@ export function renderComparePage(){
     var pCat=i.cat;
     var manualUrl=(pManual&&pCat)?getManualUrl(pCat,pManual):folderUrl(MANUAL_TREE._id);
     h+=`<div class="compare-card-bottom"><div class="compare-card-model">${esc(i.model)}</div><div class="compare-actions">`;
-    h+=`<button class="btn btn-sm btn-primary" onclick="openContact('${esc(i.model)}')">Inquire</button>`;
-    if(url)h+=`<a href="${url}" target="_blank" rel="noopener" class="btn btn-sm">Product Page</a>`;
-    else h+=`<button class="btn btn-sm btn-ghost" disabled style="opacity:.5;cursor:default">Coming Soon</button>`;
-    h+=`<a href="${manualUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Manual</a>`;
-    h+=`<button class="btn btn-sm btn-ghost" onclick="removeFromCompare('${i.cat}|${esc(i.model)}')">Remove</button></div></div>`;
+    h+=`<button class="btn btn-sm btn-primary" onclick="openContact('${esc(i.model)}')">`+t('compare.btn.inquire','Inquire')+`</button>`;
+    if(url)h+=`<a href="${url}" target="_blank" rel="noopener" class="btn btn-sm">`+t('compare.btn.product_page','Product Page')+`</a>`;
+    else h+=`<button class="btn btn-sm btn-ghost" disabled style="opacity:.5;cursor:default">`+t('compare.btn.coming_soon','Coming Soon')+`</button>`;
+    h+=`<a href="${manualUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">`+t('compare.btn.manual','Manual')+`</a>`;
+    h+=`<button class="btn btn-sm btn-ghost" onclick="removeFromCompare('${i.cat}|${esc(i.model)}')">`+t('compare.btn.remove','Remove')+`</button></div></div>`;
   });
   h+='</div>';
   
   // Batch inquire
-  h+=`<div class="catalog-contact-bar mt-6"><div class="ccb-text"><div class="ccb-title">Ready to inquire about these products?</div><div class="ccb-desc">Send one inquiry for all ${items.length} products at once.</div></div><div class="ccb-actions"><button class="btn btn-primary btn-lg" onclick="openCompareInquiry()">Inquire About All →</button></div></div>`;
+  h+=`<div class="catalog-contact-bar mt-6"><div class="ccb-text"><div class="ccb-title">`+t('compare.bar.title','Ready to inquire about these products?')+`</div><div class="ccb-desc">`+t('compare.bar.desc','Send one inquiry for all {n} products at once.',{n:items.length})+`</div></div><div class="ccb-actions"><button class="btn btn-primary btn-lg" onclick="openCompareInquiry()">`+t('compare.bar.btn','Inquire About All →')+`</button></div></div>`;
   
   document.getElementById('contentArea').className='container-wide';
   document.getElementById('contentArea').innerHTML=h;
@@ -306,10 +341,10 @@ export function removeFromCompare(key){
 // Batch inquiry
 export function openBatchInquiry(){
   const items=state.collection.length>0?state.collection:[...state.selectedItems].map(k=>{const[c,m]=k.split('|');return{cat:c,model:m}});
-  if(!items.length){window.toast('No items in collection','error');return}
+  if(!items.length){window.toast(t('toast.collection.no_items','No items in collection'),'error');return}
   const productList=items.map(i=>{const p=findProduct(i.cat,i.model);return `- [${i.cat}] ${i.model} (${getCollectionSummary(i.cat,p)})`}).join('\n');
   const pg=document.getElementById('cfProductGroup');
-  document.getElementById('cfProduct').value='Batch inquiry: '+items.length+' items';
+  document.getElementById('cfProduct').value=t('inquiry.batch_title','Batch inquiry: {n} items',{n:items.length});
   pg.style.display='';
   document.getElementById('cfProductList').value=productList;
   renderProductListPreview(items);
@@ -318,10 +353,10 @@ export function openBatchInquiry(){
 }
 export function openSelectedInquiry(){
   const items=[...state.selectedItems].map(k=>{const[c,m]=k.split('|');return{cat:c,model:m}});
-  if(!items.length){window.toast('No items selected','error');return}
+  if(!items.length){window.toast(t('toast.collection.no_selection','No items selected'),'error');return}
   const productList=items.map(i=>{const p=findProduct(i.cat,i.model);return `- [${i.cat}] ${i.model} (${getCollectionSummary(i.cat,p)})`}).join('\n');
   const pg=document.getElementById('cfProductGroup');
-  document.getElementById('cfProduct').value='Inquiry: '+items.length+' selected items';
+  document.getElementById('cfProduct').value=t('inquiry.selected_title','Inquiry: {n} selected items',{n:items.length});
   pg.style.display='';
   document.getElementById('cfProductList').value=productList;
   renderProductListPreview(items);
@@ -330,10 +365,10 @@ export function openSelectedInquiry(){
 }
 export function openCompareInquiry(){
   const items=state.compareItems||[];
-  if(!items.length){window.toast('No products to compare','error');return}
+  if(!items.length){window.toast(t('toast.collection.no_compare','No products to compare'),'error');return}
   const productList=items.map(i=>{const p=findProduct(i.cat,i.model);return `- [${i.cat}] ${i.model} (${getCollectionSummary(i.cat,p)})`}).join('\n');
   const pg=document.getElementById('cfProductGroup');
-  document.getElementById('cfProduct').value='Inquiry: '+items.length+' compared items';
+  document.getElementById('cfProduct').value=t('inquiry.compared_title','Inquiry: {n} compared items',{n:items.length});
   pg.style.display='';
   document.getElementById('cfProductList').value=productList;
   renderProductListPreview(items);
@@ -342,7 +377,7 @@ export function openCompareInquiry(){
 export function renderProductListPreview(items){
   const el=document.getElementById('cfProductPreview');
   if(!el)return;
-  let h='<div class="cf-product-preview"><h4>Products in this inquiry ('+items.length+')</h4><div class="cf-product-tags">';
+  let h='<div class="cf-product-preview"><h4>'+t('inquiry.products_in_inquiry','Products in this inquiry ({n})',{n:items.length})+'</h4><div class="cf-product-tags">';
   items.forEach(i=>{
     h+=`<span class="cf-product-tag">${esc(i.model)} <button class="cf-tag-remove" onclick="removeFromInquiry('${i.cat}|${esc(i.model)}')">&times;</button></span>`;
   });
@@ -358,7 +393,7 @@ export function removeFromInquiry(key){
   // Update form
   if(state.collection.length){
     const items=state.collection;
-    document.getElementById('cfProduct').value='Batch inquiry: '+items.length+' items';
+    document.getElementById('cfProduct').value=t('inquiry.batch_title','Batch inquiry: {n} items',{n:items.length});
     const productList=items.map(i=>{const p=findProduct(i.cat,i.model);return '- ['+i.cat+'] '+i.model+' ('+getCollectionSummary(i.cat,p)+')'}).join('\n');
     document.getElementById('cfProductList').value=productList;
     renderProductListPreview(items);

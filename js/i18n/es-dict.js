@@ -49,6 +49,9 @@ export default {
   'contact.toast.network_error': 'Error de red. Intente de nuevo o escríbanos directamente.',
 
   'contact.quote.success': '¡Solicitud de cotización enviada! Le contactaremos pronto.',
+  'contact.toast.quote_success': '¡Solicitud de cotización enviada! Le contactaremos pronto.',
+  'contact.sending': 'Enviando...',
+  'contact.cend.submit_reset': 'Solicitar Cotización →',
   'contact.summary_header': '--- Configuración del Sistema ---',
   'contact.summary.system_voltage': 'Voltaje del Sistema:',
   'contact.summary.inverter': 'Inversor:',
@@ -83,6 +86,7 @@ export default {
   'landing.logo_alt': 'PowMr',
 
   // ─── WIZARD: SHARED ───
+  'wizard.nav.back_home': '← Volver al Inicio',
   'wizard.previous': 'Anterior',
   'wizard.reset': 'Restablecer',
   'wizard.next': 'Siguiente',
@@ -91,6 +95,7 @@ export default {
   // ─── WIZARD: STEP 1 ───
   'wizard.s1.title': '¿Qué desea alimentar?',
   'wizard.s1.select_preset': 'Seleccionar una opción',
+  'wizard.s1.select_placeholder': 'Seleccionar',
   'wizard.s1.voltage_standard': 'Estándar de Voltaje',
   'wizard.s1.single_phase_title': 'Electrodomésticos Monofásicos',
   'wizard.s1.add_appliance': 'Añadir Electrodoméstico',
@@ -100,6 +105,7 @@ export default {
   'wizard.s1.show_multi': 'Añadir Fase Dividida / Trifásico',
   'wizard.s1.multi_voltage_label': 'Voltaje Multifásico',
   'wizard.s1.add_multi_appliance': 'Añadir Electrodoméstico Multifásico',
+  'wizard.s1.multi_phase_appliances_title': 'Electrodomésticos Multifásicos',
   'wizard.s1.multi_total': 'Total Multifásico',
   'wizard.s1.system_total': 'Potencia Total del Sistema',
   'wizard.s1.select_multi_voltage': 'Seleccionar tipo de voltaje multifásico',
@@ -138,6 +144,7 @@ export default {
   'wizard.s2.no_models': 'No hay modelos recomendados para este rango de potencia.',
   'wizard.s2.info_peak': 'Potencia Pico: Cargas con pico ×2 + Sin pico ×1.2 (o Total ×1.2)',
   'wizard.s2.voltage_adjusted': 'Voltaje ajustado de {from}V a {to}V — no hay inversor de {from}V que coincida con su rango de potencia. Las baterías recomendadas siguen {to}V.',
+  'wizard.s2.voltage_adjusted_note_short': '{logical}V por regla de Potencia Pico, ajustado a {system}V para coincidir con inversor disponible',
 
   // ─── WIZARD: STEP 3 ───
   'wizard.s3.title': 'Elija su Batería',
@@ -309,6 +316,11 @@ export default {
   'catalog.guidance.search_none': 'No hay productos con "{query}" en el nombre del modelo. Intente otro término.',
   'catalog.guidance.no_match': 'Ningún producto coincide con la combinación de filtros actual. Amplíe uno o más filtros.',
   'catalog.error_switch_tab': 'Error al cambiar de pestaña:',
+
+  'catalog.suffix.inverters': 'inversores',
+  'catalog.suffix.batteries': 'baterías',
+  'catalog.suffix.controllers': 'controladores',
+  'catalog.suffix.ess': 'sistemas ESS',
 
   // ─── COLLECTION ───
   'collection.empty_title': 'Aún no hay artículos en la colección.',
