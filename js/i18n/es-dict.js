@@ -333,8 +333,8 @@ export default {
   'collection.cat.cells': 'Celdas Prismáticas LiFePO4',
   'collection.deselect_all': 'Deseleccionar todo',
   'collection.select_all': 'Seleccionar todo',
-  'collection.btn.compare': 'Comparar ({n})',
-  'collection.btn.inquire': 'Consultar ({n})',
+  'collection.btn.compare': 'Comparar',
+  'collection.btn.inquire': 'Consultar',
   'collection.btn.clear': 'Limpiar',
 
   // ─── COMPARE ───

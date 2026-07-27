@@ -333,8 +333,8 @@ export default {
   'collection.cat.cells': 'Призматичні комірки LiFePO4',
   'collection.deselect_all': 'Зняти все',
   'collection.select_all': 'Вибрати все',
-  'collection.btn.compare': 'Порівняти ({n})',
-  'collection.btn.inquire': 'Запит ({n})',
+  'collection.btn.compare': 'Порівняти',
+  'collection.btn.inquire': 'Запит',
   'collection.btn.clear': 'Очистити',
 
   // ─── COMPARE ───
