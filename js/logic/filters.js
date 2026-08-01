@@ -41,6 +41,8 @@ export function applySingleFilter(tab, k, v, prods) {
       if (v === 'lead-acid') return prods.filter(b => b.ct !== 'cell' && b.ff.toLowerCase().includes('lead'));
       if (v === 'residential') return prods.filter(b => b.ct !== 'cell' && (b.ff.toLowerCase().includes('wall') || b.ff.toLowerCase().includes('stack') || b.ff.toLowerCase().includes('floor')));
       if (v === 'cells') return prods.filter(b => b.ct === 'cell');
+      if (v === 'high-voltage') return prods.filter(b => b.ct === 'hv');
+      if (v === 'e-mobility') return prods.filter(b => b.ct === 'emob');
       return prods;
     }
     if (k === 'cellType') {
@@ -131,8 +133,12 @@ export function getAvailCounts(tab, excludeKey) {
       valMap['lead-acid'] = t('filters.label.lead_acid','Lead-Acid Replacement');
       valMap['residential'] = t('filters.label.residential','Residential Energy Storage');
       valMap['cells'] = t('filters.label.cells','LiFePO4 Prismatic Cells');
+      valMap['high-voltage'] = t('filters.label.high_voltage','High-Voltage Batteries');
+      valMap['e-mobility'] = t('filters.label.e_mobility','E-Mobility Batteries');
       filtered.forEach(b => {
         if (b.ct === 'cell') counts['cells'] = (counts['cells'] || 0) + 1;
+        else if (b.ct === 'hv') counts['high-voltage'] = (counts['high-voltage'] || 0) + 1;
+        else if (b.ct === 'emob') counts['e-mobility'] = (counts['e-mobility'] || 0) + 1;
         else {
           const fl = b.ff.toLowerCase();
           if (fl.includes('lead')) counts['lead-acid'] = (counts['lead-acid'] || 0) + 1;

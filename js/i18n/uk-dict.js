@@ -169,7 +169,7 @@ export default {
   // ─── WIZARD: STEP 4 ───
   'wizard.s4.title': 'Ваша повна система',
   'wizard.s4.config_summary': 'Підсумок конфігурації',
-  'wizard.s4.system_voltage_label': 'Напруга с��стеми',
+  'wizard.s4.system_voltage_label': 'Напруга системи',
   'wizard.s4.inverter_system_label': 'Інверторна система',
   'wizard.s4.battery_storage_label': 'Система накопичення',
   'wizard.s4.parallel_label': '(Паралельно)',
@@ -205,7 +205,7 @@ export default {
   'report.title': 'Калькулятор сонячної системи PowMr — Результати',
   'report.power_needs': 'Ваші потреби в енергії:',
   'report.single_phase_total': 'Однофазний підсумок:',
-  'report.multi_phase': 'Багатофа��ний:',
+  'report.multi_phase': 'Багатофазний:',
   'report.system_total': 'Загальна потужність системи:',
   'report.inverter_section': 'Рекомендація інвертора:',
   'report.total_running': 'Загальна постійна потужність:',
@@ -267,6 +267,8 @@ export default {
   'catalog.filter.lead_acid': 'Заміна свинцево-кислотних',
   'catalog.filter.residential': 'Побутове накопичення',
   'catalog.filter.cells': 'Призматичні комірки LiFePO4',
+  'catalog.filter.high_voltage': 'Високовольтні акумулятори',
+  'catalog.filter.e_mobility': 'Акумулятори E-Mobility',
 
   'catalog.count_inverters': '{n} інверторів',
   'catalog.count_batteries': '{n} акумуляторів',
@@ -298,6 +300,7 @@ export default {
   'catalog.spec.bms_communication': 'Зв\'язок BMS',
   'catalog.spec.battery_capacity': 'Ємність акумулятора',
   'catalog.spec.pv_voc': 'VOC ФЕ',
+  'catalog.spec.arrangement': 'Розташування',
 
   'catalog.badge.parallel': 'Паралельно',
   'catalog.badge.display': 'Дисплей',
@@ -331,6 +334,8 @@ export default {
   'collection.cat.lithium': 'Літієві акумулятори',
   'collection.cat.ess': 'ESS',
   'collection.cat.cells': 'Призматичні комірки LiFePO4',
+  'collection.cat.high_voltage': 'Високовольтні акумулятори',
+  'collection.cat.e_mobility': 'Акумулятори E-Mobility',
   'collection.deselect_all': 'Зняти все',
   'collection.select_all': 'Вибрати все',
   'collection.btn.compare': 'Порівняти',
@@ -365,6 +370,7 @@ export default {
   'compare.field.max_charge_rate': 'Макс. швидкість заряду',
   'compare.field.max_discharge_rate': 'Макс. швидкість розряду',
   'compare.field.battery_capacity': 'Ємність акумулятора',
+  'compare.field.arrangement': 'Розташування',
 
   'compare.back_to_catalog': '← Назад до каталогу',
   'compare.title': 'Порівняння {cat}',
@@ -389,7 +395,7 @@ export default {
   'idea.placeholder_3': 'У моїй сонячній установці мені дуже потрібно...',
   'idea.placeholder_4': 'Єдине, чого не вистачає в інверторах — це...',
   'idea.placeholder_5': 'Моя ідеальна автономна система була б...',
-  'idea.placeholder_6': 'Якби вони зробили ��онтролер, який міг би...',
+  'idea.placeholder_6': 'Якби вони зробили контролер, який міг би...',
   'idea.panel.title': 'Лабораторія ідей',
   'idea.panel.subtitle_raw': 'Ваша ідея може сформувати наш наступний продукт. Кожна ідея важлива.',
   'idea.field.category_label': 'Я хочу поговорити про...',
@@ -442,6 +448,8 @@ export default {
   'filters.label.lead_acid': 'Заміна свинцево-кислотних',
   'filters.label.residential': 'Побутове накопичення',
   'filters.label.cells': 'Призматичні комірки LiFePO4',
+  'filters.label.high_voltage': 'Високовольтні акумулятори',
+  'filters.label.e_mobility': 'Акумулятори E-Mobility',
 
   // ─── PRESETS ───
   'presets.step.1': 'Ваші потреби',
@@ -505,7 +513,7 @@ export default {
   'system.hybrid': 'Гібридна',
   'system.hybrid_desc': 'Підключена до мережі з акумуляторним резервом',
   'system.on_grid': 'Мережева',
-  'system.on_grid_desc': 'Економте на рахунках �� без акумулятора',
+  'system.on_grid_desc': 'Економте на рахунках навіть без акумулятора',
   'system.no_battery': 'Без акумулятора',
   'system.no_battery_desc': 'Найдешевша конфігурація',
   'multi.split_phase': 'Розщеплена фаза 240 В',
@@ -537,6 +545,9 @@ export default {
   'ff.stackable': 'Штабельований',
   'ff.floor_standing': 'Підлоговий',
   'ff.prismatic_cells': 'Призматичні комірки LiFePO4',
+  'ff.hv_cabinet': 'ВВ шафа',
+  'ff.hv_rack': 'ВВ стійка',
+  'ff.e_mobility': 'Акумулятори E-Mobility',
 
   // ─── PRODUCT DATA: Controller Types ───
   'ctrl_type.pwm': 'PWM',
@@ -550,7 +561,7 @@ export default {
   // ─── PRODUCT DATA: Spec Values ───
   'spec.no_battery': 'Без акумулятора',
 
-  // ��── VIDEOS ───
+  // ─── VIDEOS ───
   'video.sunmart_8kp_parallel': 'POW-SunSmart 8KP — Паралельна конфігурація розщепленої фази — Посібник зі встановлення кількох інверторів',
   'video.sunmart_8kp_display': 'POW-SunSmart 8KP — Посібник з дисплея та налаштувань — Повний посібник із сенсорного екрана',
   'video.sunmart_8kp_wiring': 'POW-SunSmart 8KP — Посібник з підключення для початківців — Покрокове встановлення',
@@ -572,7 +583,7 @@ export default {
   'video.m35pro_battery': 'Як налаштувати акумулятор для POW-M35-PRO?',
   'video.hhj60_install': 'HHJ60-PRO: посібник зі встановлення, підключення та налаштування!',
   'video.hhj60_parallel': 'Як підключити контролери HHJ60-PRO паралельно для максимальної потужності!',
-  'video.rv_user_guide': 'Посібник користувача контролера серії POW-RV — Посібник із швидкого налаштува��ня',
+  'video.rv_user_guide': 'Посібник користувача контролера серії POW-RV — Посібник із швидкого налаштування',
   'video.rv_battery_settings': 'Посібник із налаштування акумулятора для контролера серії POW-RV',
 
   // ─── FORM VALIDATION ───

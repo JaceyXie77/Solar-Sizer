@@ -2,7 +2,7 @@
 // COLLECTION MECHANISM
 // ============================================================
 import { state, saveCollection, loadCollection } from '../state.js';
-import { esc, findProduct, getCollectionSummary, findProductAny, findProductCat } from '../utils/helpers.js';
+import { esc, findProduct, getCollectionSummary, findProductAny, findProductCat, tSpecVal } from '../utils/helpers.js';
 import { getManualUrl, folderUrl, MANUAL_TREE } from '../logic/manuals.js';
 import { CAT_INV_EU, CAT_INV_US } from '../data/inverters.js';
 import { CAT_BAT, CAT_CELLS } from '../data/batteries.js';
@@ -101,7 +101,7 @@ export function renderDrawerContent(){
     footer.innerHTML='';
     return;
   }
-  const groups={inverters:[],controllers:[],batteries:[],lithium:[],ess:[],cells:[]};
+  const groups={inverters:[],controllers:[],batteries:[],lithium:[],ess:[],cells:[],'high-voltage':[],'e-mobility':[]};
   state.collection.forEach(i=>{if(groups[i.cat])groups[i.cat].push(i)});
   const catLabels={
     inverters:t('collection.cat.inverters','Inverters'),
@@ -109,7 +109,9 @@ export function renderDrawerContent(){
     batteries:t('collection.cat.batteries','Batteries'),
     lithium:t('collection.cat.lithium','Lithium Batteries'),
     ess:t('collection.cat.ess','ESS'),
-    cells:t('collection.cat.cells','LiFePO4 Prismatic Cells')
+    cells:t('collection.cat.cells','LiFePO4 Prismatic Cells'),
+    'high-voltage':t('collection.cat.high_voltage','High-Voltage Batteries'),
+    'e-mobility':t('collection.cat.e_mobility','E-Mobility Batteries')
   };
   let h='';
   for(const [cat,catName] of Object.entries(catLabels)){
@@ -227,6 +229,30 @@ const COMPARE_FIELDS={
     {key:'cl',label:'Cycle Life',better:''},
     {key:'sz',label:'Size',better:'min'},
     {key:'wt',label:'Weight',better:'min'},
+  ],
+  'high-voltage':[
+    {key:'ff',label:'Form Factor',better:''},
+    {key:'ah',label:'Capacity (Ah)',better:'max'},
+    {key:'wh',label:'Capacity (Wh)',better:'max'},
+    {key:'sv',label:'System Voltage',better:''},
+    {key:'sl',label:'Arrangement',better:''},
+    {key:'cl',label:'Cycle Life',better:'max'},
+    {key:'bms',label:'BMS Communication',better:''},
+    {key:'ip',label:'IP Rating',better:''},
+    {key:'sz',label:'Size',better:'min'},
+    {key:'wt',label:'Weight',better:'min'},
+  ],
+  'e-mobility':[
+    {key:'ff',label:'Form Factor',better:''},
+    {key:'ah',label:'Capacity (Ah)',better:'max'},
+    {key:'wh',label:'Capacity (Wh)',better:'max'},
+    {key:'sv',label:'System Voltage',better:''},
+    {key:'mc',label:'Max Charge',better:'max'},
+    {key:'md',label:'Max Discharge',better:'max'},
+    {key:'sl',label:'Arrangement',better:''},
+    {key:'cl',label:'Cycle Life',better:'max'},
+    {key:'sz',label:'Size',better:'min'},
+    {key:'wt',label:'Weight',better:'min'},
   ]
 };
 
@@ -253,7 +279,9 @@ export function renderComparePage(){
     batteries:t('collection.cat.batteries','Batteries'),
     lithium:t('collection.cat.lithium','Lithium Batteries'),
     ess:t('collection.cat.ess','ESS'),
-    cells:t('collection.cat.cells','LiFePO4 Prismatic Cells')
+    cells:t('collection.cat.cells','LiFePO4 Prismatic Cells'),
+    'high-voltage':t('collection.cat.high_voltage','High-Voltage Batteries'),
+    'e-mobility':t('collection.cat.e_mobility','E-Mobility Batteries')
   };
   
   // Compute best values
@@ -287,12 +315,13 @@ export function renderComparePage(){
     });
     items.forEach((i,idx)=>{
       const v=vals[idx];
+      const displayVal=tSpecVal(cat,f.key,v);
       let cls='';
       if(f.better&&bests[f.key]!==undefined){
         const nv=extractNum(String(v));
         if(nv>0&&nv===bests[f.key])cls=' cv-best';
       }
-      h+=`<td class="${cls}">${v}</td>`;
+      h+=`<td class="${cls}">${displayVal}</td>`;
     });
     h+=`</tr>`;
   });

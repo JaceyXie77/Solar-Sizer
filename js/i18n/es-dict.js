@@ -267,6 +267,8 @@ export default {
   'catalog.filter.lead_acid': 'Reemplazo Plomo-Ácido',
   'catalog.filter.residential': 'Almacenamiento Residencial',
   'catalog.filter.cells': 'Celdas Prismáticas LiFePO4',
+  'catalog.filter.high_voltage': 'Baterías de Alto Voltaje',
+  'catalog.filter.e_mobility': 'Baterías E-Mobility',
 
   'catalog.count_inverters': '{n} inversores',
   'catalog.count_batteries': '{n} baterías',
@@ -298,6 +300,7 @@ export default {
   'catalog.spec.bms_communication': 'Comunicación BMS',
   'catalog.spec.battery_capacity': 'Capacidad de Batería',
   'catalog.spec.pv_voc': 'VOC FV',
+  'catalog.spec.arrangement': 'Disposición',
 
   'catalog.badge.parallel': 'Paralelo',
   'catalog.badge.display': 'Pantalla',
@@ -324,13 +327,15 @@ export default {
 
   // ─── COLLECTION ───
   'collection.empty_title': 'Aún no hay artículos en la colección.',
-  'collection.empty_hint': 'Explore productos y haga clic en ★ para a��adir.',
+  'collection.empty_hint': 'Explore productos y haga clic en ★ para añadir.',
   'collection.cat.inverters': 'Inversores',
   'collection.cat.controllers': 'Controladores',
   'collection.cat.batteries': 'Baterías',
   'collection.cat.lithium': 'Baterías de Litio',
   'collection.cat.ess': 'ESS',
   'collection.cat.cells': 'Celdas Prismáticas LiFePO4',
+  'collection.cat.high_voltage': 'Baterías de Alto Voltaje',
+  'collection.cat.e_mobility': 'Baterías E-Mobility',
   'collection.deselect_all': 'Deseleccionar todo',
   'collection.select_all': 'Seleccionar todo',
   'collection.btn.compare': 'Comparar',
@@ -365,6 +370,7 @@ export default {
   'compare.field.max_charge_rate': 'Tasa de Carga Máx.',
   'compare.field.max_discharge_rate': 'Tasa de Descarga Máx.',
   'compare.field.battery_capacity': 'Capacidad de Batería',
+  'compare.field.arrangement': 'Disposición',
 
   'compare.back_to_catalog': '← Volver al Catálogo',
   'compare.title': 'Comparar {cat}',
@@ -442,6 +448,8 @@ export default {
   'filters.label.lead_acid': 'Reemplazo Plomo-Ácido',
   'filters.label.residential': 'Almacenamiento Residencial',
   'filters.label.cells': 'Celdas Prismáticas LiFePO4',
+  'filters.label.high_voltage': 'Baterías de Alto Voltaje',
+  'filters.label.e_mobility': 'Baterías E-Mobility',
 
   // ─── PRESETS ───
   'presets.step.1': 'Sus Necesidades',
@@ -537,6 +545,9 @@ export default {
   'ff.stackable': 'Apilable',
   'ff.floor_standing': 'De Pie',
   'ff.prismatic_cells': 'Celdas Prismáticas LiFePO4',
+  'ff.hv_cabinet': 'Gabinete AT',
+  'ff.hv_rack': 'Rack AT',
+  'ff.e_mobility': 'Baterías E-Mobility',
 
   // ─── PRODUCT DATA: Controller Types ───
   'ctrl_type.pwm': 'PWM',
